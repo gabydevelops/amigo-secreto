@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo Secreto · La primera Navidad de Edu</title>
+<style>
+:root{--pine:#123f35;--cream:#fff9ed;--red:#b83d43;--ink:#27352f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,sans-serif}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b302a,#1b5848);color:#fff;padding:58px 22px 64px;text-align:center}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#e8c36d;font-size:42px;opacity:.8}
+.hero:before{left:8%;top:22%}.hero:after{right:9%;bottom:20%}
+.kicker{text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;color:#f2d99d;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(2.4rem,7vw,4.8rem);font-weight:500;line-height:1.02;margin:14px 0}
+.hero p{max-width:650px;margin:16px auto 0;color:#e9f1e9;font-size:1.04rem;line-height:1.6}
+main{max-width:1050px;margin:-25px auto 70px;padding:0 18px;position:relative}
+.panel{background:#fff;border-radius:24px;padding:clamp(20px,4vw,36px);box-shadow:0 16px 50px #153c2c14;margin-bottom:24px}
+h2{font:500 1.8rem Georgia,serif;color:var(--pine);margin:0 0 12px}
+.lead{color:#64736b;line-height:1.6;margin-top:0}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.photo{margin:0;overflow:hidden;border-radius:18px;background:#f5ead7}
+.photo img{display:block;width:100%;height:260px;object-fit:cover}
+.photo figcaption{padding:11px 14px;color:#496054;font-size:.88rem}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(4,minmax(0,1fr))}.photo img{height:240px}}
+button,.btn{border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--red);color:#fff}
+.secondary{background:#eaf1eb;color:var(--pine)}
+.wa{background:#25d366;color:#fff}
+.small{padding:9px 14px;font-size:.88rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:#edf4ee;color:#285243;border-radius:999px;padding:7px 12px;font-size:.9rem}
+.ok{background:#eaf7ee;border:1px solid #bfe3c9;color:#1f6b3a;padding:14px 16px;border-radius:14px;font-weight:700;margin-top:16px}
+.err{background:#fdeeee;border:1px solid #f1c3c3;color:#8a2a2a;padding:14px 16px;border-radius:14px;font-weight:700;margin-top:16px}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #eef1ee}
+.row b{font-size:1.05rem;color:var(--pine)}
+.note{font-size:.85rem;color:#77847c;line-height:1.5}
+.hidden{display:none!important}
+.giftbox{text-align:center;padding:30px 10px}
+.giftbox .emoji{font-size:5rem;display:block;margin-bottom:10px}
+.reveal-name{font:500 clamp(2.2rem,8vw,3.6rem) Georgia,serif;color:var(--red);margin:10px 0}
+footer{text-align:center;color:#6b7c72;padding:10px 20px 42px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="kicker">Navidad en familia · 2026</div>
+  <h1>Amigo Secreto</h1>
+  <p>Este año la Navidad tiene un brillo especial: celebramos la primera Navidad de Edu. 🎄</p>
+</header>
+
+<main>
+  <!-- MODO PARTICIPANTE -->
+  <section class="panel hidden" id="participantView">
+    <div class="giftbox">
+      <span class="emoji">🎁</span>
+      <h2 id="hello">Hola</h2>
+      <p class="lead">Asegúrate de que nadie esté mirando tu pantalla.</p>
+      <button class="primary" id="openGift">Descubrir mi amigo secreto</button>
+      <div id="giftResult" class="hidden">
+        <p class="lead" style="margin-top:20px">Tu amigo secreto es…</p>
+        <div class="reveal-name" id="recipientName"></div>
+        <p class="note">🤫 Guarda el secreto hasta el intercambio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="badLink">
+    <h2>Enlace no válido</h2>
+    <p class="lead">Este enlace está incompleto o dañado. Pídele a la organizadora que te lo envíe de nuevo.</p>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="panel" id="galleryPanel">
+    <h2>La primera Navidad de Edu ✨</h2>
+    <p class="lead">Un pequeño álbum de un año que se siente todavía más mágico con nuestro protagonista favorito.</p>
+    <div class="gallery">
+      <figure class="photo"><img src="foto1.jpg" alt="Edu en Navidad" onerror="this.parentElement.remove()"><figcaption>La magia de la Navidad</figcaption></figure>
+      <figure class="photo"><img src="foto2.jpg" alt="Edu en Navidad" onerror="this.parentElement.remove()"><figcaption>La primera Navidad de Edu</figcaption></figure>
+      <figure class="photo"><img src="foto3.jpg" alt="Edu en Navidad" onerror="this.parentElement.remove()"><figcaption>Pequeños momentos, grandes recuerdos</figcaption></figure>
+      <figure class="photo"><img src="foto4.jpg" alt="Edu en Navidad" onerror="this.parentElement.remove()"><figcaption>Nuestro pequeño protagonista</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- MODO ORGANIZADORA -->
+  <section class="panel hidden" id="organizerView">
+    <h2>Sorteo 🎄</h2>
+    <p class="lead">Participantes:</p>
+    <div class="chips" id="chips"></div>
+    <div class="actions" id="drawActions">
+      <button class="primary" id="drawBtn">Realizar sorteo</button>
+    </div>
+    <div id="verifyBox"></div>
+    <div id="linksBox" class="hidden">
+      <h2 style="margin-top:28px">Enlaces personales 💌</h2>
+      <p class="lead">Envía a cada persona <b>solo su enlace</b>. Al abrirlo verá únicamente a quién le regala.</p>
+      <div id="links"></div>
+      <p class="note" style="margin-top:18px">El sorteo queda guardado en este navegador para que puedas volver a copiar los enlaces cuando quieras.</p>
+      <div class="actions"><button class="secondary small" id="redoBtn">Rehacer sorteo</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>Hecho con cariño para una Navidad muy especial. 🎄</footer>
+
+<script>
+/* ===== CONFIGURACIÓN ===== */
+const PARTICIPANTES = ["Alex","Mony","Gaby","Kike","Byron","Alexandra","Edu"];
+const PROHIBIDOS = [["Edu","Byron"],["Edu","Alexandra"]]; // no pueden tocarse entre sí
+const STORAGE_KEY = "amigo_secreto_edu_2026_v2";
+const CLAVE = "NavidadEdu2026";
+/* ========================= */
+
+const $ = id => document.getElementById(id);
+
+function permitido(da, recibe){
+  if (da === recibe) return false;
+  return !PROHIBIDOS.some(([a,b]) => (a===da && b===recibe) || (b===da && a===recibe));
+}
+function mezclar(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function sortear(){
+  for(let t=0;t<5000;t++){
+    const orden=mezclar(PARTICIPANTES), res={};
+    const asignar=(i,disp)=>{
+      if(i===orden.length) return true;
+      const da=orden[i];
+      for(const r of mezclar(disp.filter(x=>permitido(da,x)))){
+        res[da]=r;
+        if(asignar(i+1,disp.filter(x=>x!==r))) return true;
+        delete res[da];
+      }
+      return false;
+    };
+    if(asignar(0,[...PARTICIPANTES])) return res;
+  }
+  return null;
+}
+function verificar(res){
+  if(!res) return ["No se pudo generar el sorteo."];
+  const p=[], dad=Object.keys(res), rec=Object.values(res);
+  if(dad.length!==PARTICIPANTES.length) p.push("No todos los participantes tienen asignación.");
+  if(new Set(rec).size!==rec.length) p.push("Hay una persona repetida como receptora.");
+  PARTICIPANTES.forEach(x=>{ if(!rec.includes(x)) p.push(x+" no recibe regalo."); });
+  dad.forEach(d=>{ if(!permitido(d,res[d])) p.push("Asignación no permitida detectada."); });
+  return p;
+}
+
+function xor(s){let o="";for(let i=0;i<s.length;i++)o+=String.fromCharCode(s.charCodeAt(i)^CLAVE.charCodeAt(i%CLAVE.length));return o;}
+function codificar(obj){return btoa(unescape(encodeURIComponent(xor(JSON.stringify(obj))))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function decodificar(s){let b=s.replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";return JSON.parse(xor(decodeURIComponent(escape(atob(b)))));}
+const urlBase=()=>location.href.split("#")[0];
+const enlacePara=(g,r)=>urlBase()+"#k="+codificar({g,r});
+
+/* Participante */
+function mostrarParticipante(token){
+  let d; try{d=decodificar(token);}catch(e){d=null;}
+  if(!d||!d.g||!d.r){$("badLink").classList.remove("hidden");return;}
+  $("participantView").classList.remove("hidden");
+  $("hello").textContent="Hola, "+d.g+" 👋";
+  $("openGift").onclick=()=>{
+    $("recipientName").textContent=d.r;
+    $("giftResult").classList.remove("hidden");
+    $("openGift").classList.add("hidden");
+  };
+}
+
+/* Organizadora */
+const cargar=()=>{try{return JSON.parse(localStorage.getItem(STORAGE_KEY));}catch(e){return null;}};
+const guardar=r=>localStorage.setItem(STORAGE_KEY,JSON.stringify(r));
+
+function pintarEnlaces(res){
+  const prob=verificar(res);
+  if(prob.length){
+    $("verifyBox").innerHTML='<div class="err">⚠️ '+prob.join("<br>")+'</div>';
+    $("linksBox").classList.add("hidden"); return;
+  }
+  const n=PARTICIPANTES.length;
+  $("verifyBox").innerHTML='<div class="ok">✅ Sorteo verificado: '+n+' participantes, '+n+' receptores distintos, nadie se tiene a sí mismo y se respetan las restricciones.</div>';
+  const cont=$("links"); cont.innerHTML="";
+  PARTICIPANTES.forEach(p=>{
+    const url=enlacePara(p,res[p]);
+    const msg="🎄 Hola "+p+", aquí está tu Amigo Secreto de la primera Navidad de Edu. Ábrelo sin que nadie mire 🤫\n"+url;
+    const row=document.createElement("div"); row.className="row";
+    const name=document.createElement("b"); name.textContent=p;
+    const acts=document.createElement("div"); acts.className="actions"; acts.style.margin="0";
+    const copy=document.createElement("button"); copy.className="secondary small"; copy.textContent="📋 Copiar enlace";
+    copy.onclick=async()=>{
+      try{await navigator.clipboard.writeText(url);copy.textContent="✓ Copiado";}
+      catch(e){prompt("Copia este enlace:",url);}
+      setTimeout(()=>copy.textContent="📋 Copiar enlace",1800);
+    };
+    const wa=document.createElement("a"); wa.className="btn wa small"; wa.textContent="💬 WhatsApp";
+    wa.href="https://wa.me/?text="+encodeURIComponent(msg); wa.target="_blank";
+    acts.append(copy,wa); row.append(name,acts); cont.appendChild(row);
+  });
+  $("linksBox").classList.remove("hidden");
+  $("drawActions").classList.add("hidden");
+}
+
+function mostrarOrganizadora(){
+  $("organizerView").classList.remove("hidden");
+  PARTICIPANTES.forEach(p=>{const c=document.createElement("span");c.className="chip";c.textContent=p;$("chips").appendChild(c);});
+  const previo=cargar(); if(previo) pintarEnlaces(previo);
+  $("drawBtn").onclick=()=>{const r=sortear(); if(!verificar(r).length) guardar(r); pintarEnlaces(r);};
+  $("redoBtn").onclick=()=>{
+    if(!confirm("¿Rehacer el sorteo? Los enlaces ya enviados dejarán de coincidir. Hazlo solo si aún no los enviaste.")) return;
+    localStorage.removeItem(STORAGE_KEY);
+    $("verifyBox").innerHTML=""; $("linksBox").classList.add("hidden"); $("drawActions").classList.remove("hidden");
+  };
+}
+
+const m=location.hash.match(/k=([^&]+)/);
+if(m) mostrarParticipante(m[1]); else mostrarOrganizadora();
+</script>
+</body>
+</html>
